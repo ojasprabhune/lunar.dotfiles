@@ -34,6 +34,8 @@ vim.opt.writebackup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.config/nvim/undodir" -- set undo directory
 vim.opt.undofile = true -- persistent undo
 vim.opt.clipboard = "unnamed" -- use system clipboard
+-- keep filetype and highlighting intact when auto-session restores a session
+vim.opt.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,terminal,localoptions"
 
 vim.opt.hlsearch = true -- highlight all matches on previous search pattern
 vim.opt.incsearch = true -- show where the pattern, as it was typed, matches

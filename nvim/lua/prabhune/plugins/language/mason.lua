@@ -39,7 +39,9 @@ return {
       -- Its venv settings are only honoured as absolute paths, so this waits
       -- for a python buffer to locate the project root and is a no-op in
       -- projects without a .venv.
-      local configured_for
+      -- false instead of nil so the first call always applies the config,
+      -- even when no .venv is found (nil == configured_for would return early)
+      local configured_for = false
 
       local function setup_pyright(bufnr)
         local python
@@ -78,20 +80,24 @@ return {
       })
 
       setup_pyright(0)
-    end,
-    handlers = {
-      -- this function runs for every installed server
-      function(server_name)
-        local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-        -- pyright is configured in `config` above
-        if server_name ~= "pyright" then
-          -- default configuration for everything else (clangd, jdtls, etc.)
-          require("lspconfig")[server_name].setup({
-            capabilities = capabilities,
-          })
-        end
-      end,
-    },
+      -- enable the language servers installed through Mason. ruff and stylua
+      -- are installed as formatters (see conform.lua) and are intentionally
+      -- left out so they don't attach as a second LSP client.
+      require("mason-lspconfig").setup({
+        automatic_enable = {
+          "clangd",
+          "cmake",
+          "glsl_analyzer",
+          "jdtls",
+          "jsonls",
+          "lua_ls",
+          "marksman",
+          "pyright",
+          "taplo",
+          "yamlls",
+        },
+      })
+    end,
   },
 }

@@ -1,15 +1,34 @@
+# ---- Git / OS cruft ----
 .git/
 **/.git/
-undodir/
-after/
+.DS_Store
+**/.DS_Store
+
+# ---- Fish: generated/vendored, not hand-authored ----
 fish/fish_variables*
-nvim/lazy_lock.json
+fish/functions/
+fish/completions/uv.fish
+
+# ---- Neovim: machine state, caches, lockfiles ----
+undodir/
+after/                 # <- confirm this one, see note above
+nvim/lazy-lock.json    # <- fix the underscore→hyphen if this was the bug
+nvim/.netrwhist
+*.swp
+*.swo
+*~
+
+# ---- Tmux: vendored plugins + session/pane save state ----
+tmux/plugins/
+tmux/resurrect/
+
+# ---- Tools that store auth tokens/API keys — ignore for security, not just tidiness ----
+gh/
 github-copilot/
-fish/functions
+wandb/
+
+# ---- Local tool state/caches with nothing portable to version ----
 raycast/
 cagent/
-gh/
-wandb/
-fish/completions/uv.fish
-direnv/
 opencode/
+direnv/

@@ -14,6 +14,8 @@ config.window_decorations = "RESIZE"
 config.initial_rows = 100
 config.initial_cols = 600
 
+config.default_cursor_style = "SteadyBar"
+
 -- config.background = {
 -- 	{
 -- 		source = { File = wezterm.config_dir .. "/assets/firewatch.jpg" },

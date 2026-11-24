@@ -16,16 +16,16 @@ return {
 		},
 		-- log_level = 'debug',
 
-		auto_save_enabled = true,
-		auto_restore_enabled = true,
+		auto_save = true,
+		auto_restore = true,
 
 		log_level = "error",
-		auto_session_enable_last_session = false,
-		auto_session_root_dir = vim.fn.stdpath("data") .. "/sessions/",
-		auto_session_enabled = true,
+		auto_restore_last_session = false,
+		root_dir = vim.fn.stdpath("data") .. "/sessions/",
+		enabled = true,
 
 		-- this forces Neovim to update its working directory
-		auto_session_create_enabled = true,
+		auto_create = true,
 
 		-- Tell auto-session never to save nvim-tree state
 		session_lens = {

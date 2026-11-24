@@ -3,7 +3,6 @@ return {
 	branch = "master",
 	dependencies = { "nvim-lua/plenary.nvim" },
 	module = "telescope",
-	winblend = 0,
 
 	config = function()
 		local actions = require("telescope.actions")

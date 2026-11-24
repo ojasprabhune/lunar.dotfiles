@@ -13,15 +13,15 @@ return {
 	priority = 1000,
 	opts = {
 		style = "night",
-		transparent = true,
 		styles = {
-			sidebars = "transparent",
-			floats = "transparent",
+			sidebars = "normal", -- use the editor background for nvim-tree instead of the darker sidebar color
 		},
 		on_highlights = function(hl, c)
 			local separator = c.fg_gutter -- #3b4261
 			hl.WinSeparator = { fg = separator, bold = true }
 			hl.NvimTreeWinSeparator = { fg = separator, bg = c.none }
+			hl.StatusLine = { bg = c.bg, fg = c.fg_sidebar }
+			hl.StatusLineNC = { bg = c.bg, fg = c.fg_gutter }
 			hl.DiffDelete = { bg = c.diff.delete, fg = c.fg_gutter } -- dim hatching on filler lines
 			hl.DiffChange = { bg = c.none }
 		end,

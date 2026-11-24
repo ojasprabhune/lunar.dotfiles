@@ -98,13 +98,18 @@ vim.keymap.set("n", "<leader>dd", function()
 
 	local current_buf = vim.api.nvim_get_current_buf()
 
+		-- save unsaved changes before deleting, otherwise bdelete fails with E89
+		if vim.bo[current_buf].buftype == "" and vim.bo[current_buf].modified and vim.api.nvim_buf_get_name(current_buf) ~= "" then
+			vim.cmd("write!")
+		end
+
 	if #real_bufs > 1 then
 		-- more than one file buffer: switch to previous, then delete the old one
 		vim.cmd("bprevious")
-		vim.cmd("bdelete " .. current_buf)
+		vim.cmd("bdelete! " .. current_buf)
 	else
 		-- last file buffer: open NvimTree, then delete the remaining buffer
 		require("nvim-tree.api").tree.open()
-		vim.cmd("bdelete " .. current_buf)
+		vim.cmd("bdelete! " .. current_buf)
 	end
 end, { desc = "Delete buffer" })

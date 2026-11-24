@@ -1,0 +1,109 @@
+ ▐▛███▛█   Claude Code v2.1.287
+▝▜██████▀  Opus 5.5 · API Usage Billing
+ ▝▝   ▝▝   ~/.config
+
+
+❯ /clear                                                                        
+
+❯ list cool interesting neovim plugins that can ACTUALLY help with my workflows 
+  that you know from memory. like useful things that i dont have right now.     
+  cool things that are visual or navitaionl. see the directories here for       
+  neovim and look into what i have                                              
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+⏺ You run WezTerm + tmux, work mostly in Python/C++/GLSL, and get around with
+  Telescope, nvim-tree and bnext/bprev. One useful finding first: snacks.nvim 
+  and mini.nvim are already installed but almost unused. Snacks only comes in
+  because claudecode needs it, and mini only supplies icons. Several of the
+  picks below are modules inside them, so they add no new plugins.
+
+  Top picks (biggest change to your workflow)
+
+  1. flash.nvim (folke). Press s, type 2 characters, and every match on screen
+     gets a letter label. Press the label to jump there. You stop counting lines
+     or spamming w/j. It also gives you treesitter selection (S), which selects
+     a whole function or block in one press.
+  2. harpoon (v2) (ThePrimeagen). You "pin" the 3–5 files you're working in and
+     jump to each with one key (<leader>1..4). Right now <leader>kk/<leader>jj
+     walk through every open buffer in order, and that gets slow once you have
+     10+ open.
+  3. oil.nvim (stevearc). Opens a folder as a normal text buffer. To rename a
+     file you edit its line, to delete it you dd the line, to move it you cut
+     and paste. Saving with :w applies the changes. This replaces your custom
+     Telescope <C-x> delete-file function, and it handles bulk renames, which
+     nvim-tree is bad at. mini.files (already installed) does the same job with
+     a column view.
+  4. smart-splits.nvim (mrjones2014). <C-h/j/k/l> moves between splits, and the
+     same keys keep going into the next tmux pane or WezTerm pane, so Neovim and
+     terminal panes feel like one grid. Right now <C-j> only cycles through
+     splits inside Neovim. It also resizes splits with keys.
+  5. nvim-treesitter-context. Keeps the line with the current function or class
+     name pinned at the top of the window while you scroll. You always know
+     which function you're in, which helps a lot in long training scripts or C++
+     files.
+
+  Visual
+
+  - dropbar.nvim: a path bar at the top of each window, like src > model.py > 
+    class Net > forward. Click or pick any part to jump to sibling files or
+    symbols.
+  - aerial.nvim: a sidebar listing every function, class and method in the file.
+    Selecting one jumps to it. Good for big files.
+  - undotree (mbbill or jiaoshijie's Lua port): shows your undo history as a
+    tree, so you can get back a version you "lost" by undoing and then typing.
+    You already keep persistent undo in undodir, but with no way to browse it.
+  - render-markdown.nvim: draws headings, tables, checkboxes and code blocks
+    nicely inside the buffer. You keep markdown-preview for the browser view,
+    but quick reads no longer need it.
+  - todo-comments.nvim: highlights TODO/FIXME/HACK comments and lets you search
+    them across the project with Telescope.
+  - snacks.indent + snacks.scope (already installed): indent guide lines, with
+    the current block's guide highlighted.
+  - snacks.words (already installed): highlights every use of the word under the
+    cursor (via LSP), and ]]/[[ jumps between them.
+  - snacks.image (already installed): shows images inside Neovim in WezTerm,
+    such as plots in markdown or .png files. Handy for checking EEG plots
+    without leaving the editor.
+
+  Editing and search
+
+  - grug-far.nvim: find-and-replace across the whole project in a buffer, with a
+    live preview of every change. You currently have only in-file (<leader>s)
+    and in-line (<leader>fl) replace.
+  - mini.ai + mini.surround (already installed): mini.ai adds more "text
+    objects" (chunks you can delete, change or select): daf deletes a function,
+    ci, changes a function argument, vaq selects whatever quotes you're in.
+    mini.surround adds, changes and removes surrounding quotes or brackets (sa,
+    sr, sd).
+  - trouble.nvim: a clean list of every error and warning in the project that
+    you can jump through. You turned off inline diagnostic text, so this gives
+    you the project-wide view.
+  - treesj: one key toggles a function call, list or dict between one line and
+    one-item-per-line.
+
+  Replacing things you already have
+
+  - snacks.lazygit (already installed): opens lazygit in a floating window from
+    Neovim. It works well with your gitsigns + diffview setup for staging and
+    commits.
+  - snacks.terminal (already installed): could replace vim-floaterm, so you'd
+    have one less plugin and the same style as everything else.
+  - telescope-fzf-native: a small add-on that makes Telescope's matching faster
+    and better. You don't have it.
+
+  For your research work
+
+  - molten-nvim (+ jupytext.nvim): run Jupyter cells inside .py or .ipynb files,
+    with output and plots shown right under the cell (plots need image support
+    like snacks.image). Useful if you prototype EEG pipelines in notebooks.
+  - nvim-dap + nvim-dap-python + nvim-dap-view: a real step-through debugger
+    with breakpoints and variable inspection, so you don't need print debugging
+    when a shape mismatch breaks training.
+
+  If you only add three, I'd pick flash, harpoon, and smart-splits: they change
+  how you move around every minute. treesitter-context is a fourth that's worth
+  it for almost no setup. I can write the plugin files for any of these to match
+  your plugins/navigation/ and plugins/util/ layout.
+
+✻ Cooked for 41s · done Sunday, Oct 18 at 6:31 PM
