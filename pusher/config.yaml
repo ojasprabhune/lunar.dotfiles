@@ -1,23 +1,27 @@
 auto_slim: false
 blob_branch: main
 dash_watch: false
-default_profile: ""
+default_profile: default
 delta_transfer: true
 device_id: 8317fdbdab123c0d17993dd781c39f4e
 extreme: false
 force_install: false
-home_ssid: ""
-hub_abi: ""
+home_ssid: Greenland
+hub_abi: arm64-v8a
 hub_networks: []
 hub_password: ""
 hub_ssid: ""
-last_ping: "2026-11-24T11:24:00-08:00"
-last_update_check: "2026-11-24T11:24:00-08:00"
+last_ping: "2026-12-05T19:06:14-08:00"
+last_update_check: "2026-12-06T20:50:29-08:00"
 last_wifi: ""
 power_period_ms: 100
-prefer_usb: true
+prefer_usb: false
 profile_period_ms: 10
-profiles: {}
+profiles:
+    default:
+        name: default
+        password: terrabatsarec00l
+        ssid: 14525-RC
 relay: false
 robot_address: ""
 robot_spots: []
