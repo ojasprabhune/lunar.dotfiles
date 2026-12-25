@@ -1,10 +1,14 @@
 .DS_Store
 
+.git/
 .gitignore
 neovim_plugins.txt
 
 fish/fish_variables*
 fish/completions/
+fish/functions/*
+!fish/functions/notify.fish
+!fish/functions/spotx.fish
 
 nvim/undodir/
 nvim/.netrwhist
