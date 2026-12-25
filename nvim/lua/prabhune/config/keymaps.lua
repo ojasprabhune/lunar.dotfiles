@@ -78,7 +78,16 @@ vim.keymap.set("n", "<leader>dc", "<cmd>Copilot disable<CR>", { desc = "Disable 
 -- git
 -- ============================================================================
 
-vim.keymap.set("n", "<leader>dt", "<cmd>Gitsigns diffthis HEAD<CR>", { desc = "Git diff" })
+vim.api.nvim_create_user_command("DiffviewToggle", function(e)
+	local view = require("diffview.lib").get_current_view()
+	if view then
+		vim.cmd("DiffviewClose")
+	else
+		vim.cmd("DiffviewOpen " .. e.args)
+	end
+end, { nargs = "*" })
+
+vim.keymap.set("n", "<leader>gt", "<cmd>DiffviewToggle<cr>", { desc = "Toggle diffview" })
 
 -- ============================================================================
 -- buffers & sessions
