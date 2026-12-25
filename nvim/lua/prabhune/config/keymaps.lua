@@ -84,6 +84,38 @@ vim.keymap.set("n", "<leader>dt", "<cmd>Gitsigns diffthis HEAD<CR>", { desc = "G
 -- buffers & sessions
 -- ============================================================================
 
+local conf = require("telescope.config").values
+local function toggle_telescope(harpoon_files)
+	local file_paths = {}
+	for _, item in ipairs(harpoon_files.items) do
+		table.insert(file_paths, item.value)
+	end
+
+	require("telescope.pickers")
+		.new({}, {
+			prompt_title = "Harpoon",
+			finder = require("telescope.finders").new_table({
+				results = file_paths,
+			}),
+			previewer = conf.file_previewer({}),
+			sorter = conf.generic_sorter({}),
+		})
+		:find()
+end
+
+local harpoon = require("harpoon")
+vim.keymap.set("n", "<leader>a", function()
+	harpoon:list():add()
+end, { desc = "Add harpoon buffer" })
+vim.keymap.set("n", "<leader>h", function()
+	toggle_telescope(harpoon:list())
+end, { desc = "Open harpoon window" })
+for i = 1, 4 do
+	vim.keymap.set("n", "<leader>" .. i, function()
+		harpoon:list():select(i)
+	end, { desc = "Harpoon file " .. i })
+end
+
 vim.keymap.set("n", "<leader>kk", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>jj", "<cmd>bprev<CR>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<CR>", { desc = "Quit all" })
@@ -98,10 +130,14 @@ vim.keymap.set("n", "<leader>dd", function()
 
 	local current_buf = vim.api.nvim_get_current_buf()
 
-		-- save unsaved changes before deleting, otherwise bdelete fails with E89
-		if vim.bo[current_buf].buftype == "" and vim.bo[current_buf].modified and vim.api.nvim_buf_get_name(current_buf) ~= "" then
-			vim.cmd("write!")
-		end
+	-- save unsaved changes before deleting, otherwise bdelete fails with E89
+	if
+		vim.bo[current_buf].buftype == ""
+		and vim.bo[current_buf].modified
+		and vim.api.nvim_buf_get_name(current_buf) ~= ""
+	then
+		vim.cmd("write!")
+	end
 
 	if #real_bufs > 1 then
 		-- more than one file buffer: switch to previous, then delete the old one

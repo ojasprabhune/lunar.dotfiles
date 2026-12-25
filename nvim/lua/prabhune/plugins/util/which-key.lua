@@ -3,8 +3,8 @@ return {
 	event = "VeryLazy",
 	opts = {
 		preset = "helix",
-		-- your configuration comes here
-		-- or leave it empty to use the default settings
-		-- refer to the configuration section below
+		filter = function(mapping)
+			return mapping.desc and mapping.desc ~= ""
+		end,
 	},
 }
