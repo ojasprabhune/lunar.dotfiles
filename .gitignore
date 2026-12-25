@@ -9,6 +9,7 @@ fish/completions/
 fish/functions/*
 !fish/functions/notify.fish
 !fish/functions/spotx.fish
+fish/conf.d/
 
 nvim/undodir/
 nvim/.netrwhist
